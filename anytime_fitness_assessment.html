@@ -1,0 +1,340 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@700;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .doc { font-family: 'Barlow', sans-serif; background: #fff; color: #1a1a1a; max-width: 860px; margin: 0 auto; }
+  .header { background: #7B2D8B; color: #fff; padding: 36px 48px 32px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; right: -60px; top: -60px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.06); }
+  .header::after { content: ''; position: absolute; right: 60px; bottom: -80px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .logo-lockup { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 44px; height: 44px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-icon svg { width: 28px; height: 28px; }
+  .brand-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 0.5px; line-height: 1.1; color: #fff; text-transform: uppercase; }
+  .brand-name span { display: block; font-size: 13px; font-weight: 700; opacity: 0.7; letter-spacing: 2px; }
+  .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+  .doc-type-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 4px 12px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; }
+  .header-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 42px; line-height: 1; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; color: #fff; }
+  .header-sub { font-size: 16px; opacity: 0.8; font-weight: 400; margin-bottom: 24px; }
+  .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-pill { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #fff; }
+  .meta-pill i { font-size: 16px; opacity: 0.8; }
+  .brief-bar { background: #F5F0F7; border-left: 5px solid #7B2D8B; padding: 20px 32px; }
+  .brief-bar h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #7B2D8B; margin-bottom: 12px; }
+  .brief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .brief-item label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7B2D8B; margin-bottom: 3px; opacity: 0.7; }
+  .brief-item p { font-size: 13px; color: #333; line-height: 1.45; font-weight: 400; }
+  .brief-item p strong { font-weight: 700; color: #7B2D8B; }
+  .body { padding: 0 0 48px; }
+  .section-hdr { background: #7B2D8B; color: #fff; padding: 14px 32px; display: flex; align-items: center; gap: 14px; }
+  .section-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 28px; line-height: 1; opacity: 0.35; min-width: 30px; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1; }
+  .section-desc { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+  .task-block { padding: 22px 32px; border-bottom: 1px solid #f0e9f5; }
+  .task-block:last-child { border-bottom: none; }
+  .task-label { display: inline-flex; align-items: center; gap: 6px; background: #7B2D8B; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 4px; margin-bottom: 10px; }
+  .task-label.bm { background: #5a1f6b; }
+  .task-label.bonus { background: #f0a500; color: #fff; }
+  .task-desc { font-size: 15px; color: #1a1a1a; font-weight: 600; margin-bottom: 12px; line-height: 1.4; }
+  .task-sub { font-size: 13px; color: #555; margin-bottom: 10px; font-style: italic; line-height: 1.5; }
+  .answer-box { margin-top: 12px; border: 1.5px dashed #d0b0e0; border-radius: 6px; padding: 14px 16px; min-height: 80px; background: #fdfbff; position: relative; }
+  .answer-box.tall { min-height: 140px; }
+  .answer-box.xtall { min-height: 200px; }
+  .answer-hint { position: absolute; top: 10px; right: 12px; font-size: 11px; color: #bba0cb; font-style: italic; }
+  .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .sub-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7B2D8B; margin-bottom: 6px; }
+  .angle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .angle-card { border: 1px solid #e8d9f0; border-radius: 6px; padding: 10px 12px; background: #faf5fc; }
+  .angle-card .num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; color: #c9a0d9; line-height: 1; margin-bottom: 2px; }
+  .angle-card .name { font-size: 12px; font-weight: 700; color: #7B2D8B; text-transform: uppercase; letter-spacing: 0.5px; }
+  .edm-rows { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .edm-row { display: flex; gap: 10px; align-items: center; }
+  .edm-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 18px; color: #c9a0d9; min-width: 20px; text-align: center; }
+  .edm-line { flex: 1; border: 1.5px dashed #d0b0e0; border-radius: 4px; padding: 8px 12px; min-height: 36px; background: #fdfbff; }
+  .guerrilla-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .g-box { border: 1px solid #e8d9f0; border-radius: 6px; padding: 12px 14px; background: #faf5fc; }
+  .g-box-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #7B2D8B; margin-bottom: 6px; }
+  .print-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .p-box { border: 1px solid #e8d9f0; border-radius: 6px; padding: 10px 12px; background: #faf5fc; }
+  .p-box-lbl { font-size: 11px; font-weight: 700; color: #7B2D8B; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .p-box-line { border-bottom: 1.5px dashed #d0b0e0; min-height: 30px; margin-top: 6px; }
+  .poster-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .poster-part { border: 1px solid #e8d9f0; border-radius: 6px; padding: 10px 14px; background: #faf5fc; }
+  .poster-part-lbl { font-size: 11px; font-weight: 700; color: #7B2D8B; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .standee-parts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+  .eval-card { border: 1px solid #e8d9f0; border-radius: 6px; padding: 12px 14px; background: #faf5fc; display: flex; gap: 10px; align-items: flex-start; }
+  .eval-icon { font-size: 20px; color: #7B2D8B; flex-shrink: 0; margin-top: 2px; }
+  .eval-text { font-size: 13px; color: #333; line-height: 1.4; font-weight: 500; }
+  .doc-footer { background: #1a1a1a; color: #fff; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 16px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+  .footer-note { font-size: 12px; opacity: 0.45; }
+</style>
+
+<div class="doc">
+
+  <div class="header">
+    <div class="brand-row">
+      <div class="logo-lockup">
+        <div class="logo-icon">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="13" fill="#7B2D8B"/>
+            <rect x="4" y="12.5" width="20" height="3" rx="1.5" fill="white"/>
+            <rect x="4" y="12.5" width="3" height="3" rx="1.5" fill="white"/>
+            <rect x="21" y="12.5" width="3" height="3" rx="1.5" fill="white"/>
+            <rect x="8" y="10" width="3" height="8" rx="1.5" fill="white"/>
+            <rect x="17" y="10" width="3" height="8" rx="1.5" fill="white"/>
+          </svg>
+        </div>
+        <div class="brand-name">Anytime Fitness<span>Malaysia</span></div>
+      </div>
+      <div class="divider-dot"></div>
+      <div class="doc-type-badge">Assessment</div>
+    </div>
+    <div class="header-title">Marketing Executive<br>Copywriting Assessment</div>
+    <div class="header-sub">Campaign: <strong>"Train Anytime. Anywhere."</strong></div>
+    <div class="meta-row">
+      <div class="meta-pill"><i class="ti ti-clock" aria-hidden="true"></i> 60–90 minutes suggested</div>
+      <div class="meta-pill"><i class="ti ti-sections" aria-hidden="true"></i> 6 sections + bonus</div>
+      <div class="meta-pill"><i class="ti ti-file-description" aria-hidden="true"></i> PDF or Google Docs submission</div>
+    </div>
+  </div>
+
+  <div class="brief-bar">
+    <h2>Campaign Brief</h2>
+    <div class="brief-grid">
+      <div class="brief-item">
+        <label>Promotion</label>
+        <p><strong>RM0</strong> Joining Fee &bull; From <strong>RM99/month</strong><br>24/7 access &bull; All gyms worldwide</p>
+      </div>
+      <div class="brief-item">
+        <label>Target Audience</label>
+        <p>Working adults <strong>aged 23–35</strong>, busy, stressed, struggling with fitness consistency</p>
+      </div>
+      <div class="brief-item">
+        <label>Brand Tone</label>
+        <p>Friendly &bull; Motivating &bull; Non-intimidating &bull; Relatable &bull; Community-driven</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <div class="section-hdr">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">Social Media Caption Writing</div>
+        <div class="section-desc">Instagram captions in English and Bahasa Melayu</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task A &mdash; English</div>
+      <div class="task-desc">Write 1 Instagram caption for the campaign. (Max 120 words)</div>
+      <div class="answer-box xtall"><span class="answer-hint">Write your caption here</span></div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label bm">Task B &mdash; Bahasa Melayu</div>
+      <div class="task-desc">Write 1 Instagram caption in Bahasa Melayu promoting the same campaign.</div>
+      <div class="answer-box xtall"><span class="answer-hint">Tulis kapsyen anda di sini</span></div>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">Short-Form Ad Copy</div>
+        <div class="section-desc">Facebook / Instagram ad primary text variations</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task A &mdash; English</div>
+      <div class="task-desc">Write 3 short ad copy variations — max 25 words each.</div>
+      <div class="angle-grid">
+        <div class="angle-card"><div class="num">1</div><div class="name">Convenience</div></div>
+        <div class="angle-card"><div class="num">2</div><div class="name">Motivation</div></div>
+        <div class="angle-card"><div class="num">3</div><div class="name">Beginner-Friendly</div></div>
+      </div>
+      <div class="edm-rows" style="margin-top:14px;">
+        <div class="edm-row"><div class="edm-num">1</div><div class="edm-line"></div></div>
+        <div class="edm-row"><div class="edm-num">2</div><div class="edm-line"></div></div>
+        <div class="edm-row"><div class="edm-num">3</div><div class="edm-line"></div></div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label bm">Task B &mdash; Bahasa Melayu</div>
+      <div class="task-desc">Write 2 short ad copy variations in Bahasa Melayu — max 25 words each.</div>
+      <div class="edm-rows" style="margin-top:10px;">
+        <div class="edm-row"><div class="edm-num">1</div><div class="edm-line"></div></div>
+        <div class="edm-row"><div class="edm-num">2</div><div class="edm-line"></div></div>
+      </div>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">EDM / WhatsApp Writing</div>
+        <div class="section-desc">Broadcast messages and email subject lines</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task A &mdash; WhatsApp Broadcast</div>
+      <div class="task-desc">Write a WhatsApp broadcast message promoting the campaign. (Max 80 words)</div>
+      <div class="answer-box tall"><span class="answer-hint">Write your message here</span></div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task B &mdash; Email Subject Lines & Preview Text</div>
+      <div class="task-desc">Write 3 email subject line options and 3 preview text options.</div>
+      <div class="two-col-grid">
+        <div>
+          <div class="sub-box-label">Subject Lines</div>
+          <div class="edm-rows">
+            <div class="edm-row"><div class="edm-num">1</div><div class="edm-line"></div></div>
+            <div class="edm-row"><div class="edm-num">2</div><div class="edm-line"></div></div>
+            <div class="edm-row"><div class="edm-num">3</div><div class="edm-line"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="sub-box-label">Preview Text</div>
+          <div class="edm-rows">
+            <div class="edm-row"><div class="edm-num">1</div><div class="edm-line"></div></div>
+            <div class="edm-row"><div class="edm-num">2</div><div class="edm-line"></div></div>
+            <div class="edm-row"><div class="edm-num">3</div><div class="edm-line"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-title">Community Content</div>
+        <div class="section-desc">Reel caption focused on belonging — max 60 words</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-desc">Write a short caption for a reel showing members high-fiving, group workout moments, trainers encouraging members, and smiling candid moments in the gym.</div>
+      <div class="answer-box tall"><span class="answer-hint">Write your reel caption here</span></div>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-title">Creative Thinking</div>
+        <div class="section-desc">Guerrilla marketing or social media activation — new KL gym opening</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-desc">Come up with 1 guerrilla marketing or social media activation idea to generate buzz for a new Anytime Fitness gym opening in Kuala Lumpur. (Max 250 words)</div>
+      <div class="guerrilla-grid">
+        <div class="g-box">
+          <div class="g-box-label">The Idea</div>
+          <div class="answer-box tall" style="margin-top:0;"><span class="answer-hint">Describe it</span></div>
+        </div>
+        <div class="g-box">
+          <div class="g-box-label">Why It Would Work</div>
+          <div class="answer-box tall" style="margin-top:0;"></div>
+        </div>
+        <div class="g-box">
+          <div class="g-box-label">Target Audience</div>
+          <div class="answer-box" style="margin-top:0; min-height:60px;"></div>
+        </div>
+        <div class="g-box">
+          <div class="g-box-label">How It Becomes Shareable</div>
+          <div class="answer-box" style="margin-top:0; min-height:60px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-hdr">
+      <div class="section-num">06</div>
+      <div>
+        <div class="section-title">Print & Outdoor Copywriting</div>
+        <div class="section-desc">New KL gym opening — billboard, poster, standee, and BM adaptation</div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task A &mdash; MRT / Billboard Headline</div>
+      <div class="task-desc">Write 3 headline options for a billboard or MRT ad. (Max 8 words each)</div>
+      <div class="print-cols">
+        <div class="p-box"><div class="p-box-lbl">Headline 1</div><div class="p-box-line"></div><div class="p-box-line"></div></div>
+        <div class="p-box"><div class="p-box-lbl">Headline 2</div><div class="p-box-line"></div><div class="p-box-line"></div></div>
+        <div class="p-box"><div class="p-box-lbl">Headline 3</div><div class="p-box-line"></div><div class="p-box-line"></div></div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task B &mdash; Gym Opening Poster</div>
+      <div class="task-desc">Write copy for 1 gym opening poster with clear hierarchy.</div>
+      <div class="poster-parts">
+        <div class="poster-part"><div class="poster-part-lbl">Header</div><div class="answer-box" style="margin-top:0; min-height:44px;"></div></div>
+        <div class="poster-part"><div class="poster-part-lbl">Subheader</div><div class="answer-box" style="margin-top:0; min-height:44px;"></div></div>
+        <div class="poster-part"><div class="poster-part-lbl">Supporting Line</div><div class="answer-box" style="margin-top:0; min-height:44px;"></div></div>
+        <div class="poster-part"><div class="poster-part-lbl">CTA</div><div class="answer-box" style="margin-top:0; min-height:44px;"></div></div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label">Task C &mdash; In-Club Promotional Standee</div>
+      <div class="task-desc">Write copy for a free trial pass standee at a nearby shopping mall activation booth.</div>
+      <div class="standee-parts">
+        <div class="poster-part"><div class="poster-part-lbl">Main Headline</div><div class="answer-box" style="margin-top:6px; min-height:50px;"></div></div>
+        <div class="poster-part"><div class="poster-part-lbl">Supporting Copy</div><div class="answer-box" style="margin-top:6px; min-height:50px;"></div></div>
+        <div class="poster-part"><div class="poster-part-lbl">CTA</div><div class="answer-box" style="margin-top:6px; min-height:50px;"></div></div>
+      </div>
+    </div>
+
+    <div class="task-block">
+      <div class="task-label bm">Task D &mdash; Bahasa Melayu Print Adaptation</div>
+      <div class="task-desc">Translate or adapt ONE of your print concepts into Bahasa Melayu.</div>
+      <div class="task-sub">Which concept are you adapting? (circle one): &nbsp;&nbsp; Task A &nbsp;&nbsp;&bull;&nbsp;&nbsp; Task B &nbsp;&nbsp;&bull;&nbsp;&nbsp; Task C</div>
+      <div class="answer-box tall"><span class="answer-hint">Write your BM adaptation here</span></div>
+    </div>
+
+    <div class="section-hdr" style="background: #f0a500;">
+      <div class="section-num" style="opacity:0.3; color:#fff;">★</div>
+      <div>
+        <div class="section-title">Bonus (Optional)</div>
+        <div class="section-desc" style="opacity:0.85;">Explain your thought process for your billboard / poster copy</div>
+      </div>
+    </div>
+    <div class="task-block">
+      <div class="task-label bonus">Bonus</div>
+      <div class="task-desc">Briefly explain why you structured your billboard or poster copy the way you did.</div>
+      <div class="answer-box xtall"><span class="answer-hint">Share your thinking here</span></div>
+    </div>
+
+    <div class="section-hdr" style="background: #2c2c2c;">
+      <div class="section-num" style="color:#fff;">✓</div>
+      <div>
+        <div class="section-title">Evaluation Criteria</div>
+        <div class="section-desc">What we're looking for</div>
+      </div>
+    </div>
+    <div class="task-block" style="border-bottom:none;">
+      <div class="eval-grid">
+        <div class="eval-card"><i class="ti ti-writing eval-icon" aria-hidden="true"></i><div class="eval-text">Strong writing ability</div></div>
+        <div class="eval-card"><i class="ti ti-bulb eval-icon" aria-hidden="true"></i><div class="eval-text">Creativity</div></div>
+        <div class="eval-card"><i class="ti ti-brain eval-icon" aria-hidden="true"></i><div class="eval-text">Audience psychology</div></div>
+        <div class="eval-card"><i class="ti ti-target eval-icon" aria-hidden="true"></i><div class="eval-text">Clarity and execution</div></div>
+        <div class="eval-card"><i class="ti ti-language eval-icon" aria-hidden="true"></i><div class="eval-text">Natural tone across both languages</div></div>
+        <div class="eval-card"><i class="ti ti-device-mobile eval-icon" aria-hidden="true"></i><div class="eval-text">Platform-specific writing</div></div>
+        <div class="eval-card"><i class="ti ti-layout-2 eval-icon" aria-hidden="true"></i><div class="eval-text">Concise, impactful print copy</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="doc-footer">
+    <div class="footer-brand">Anytime Fitness Malaysia</div>
+    <div class="footer-note">Submit as PDF or Google Docs &bull; Clean formatting required</div>
+  </div>
+
+</div>
